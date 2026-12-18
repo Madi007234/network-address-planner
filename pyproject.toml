@@ -1,6 +1,10 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "network-address-planner"
-version = "0.2.0"
+version = "0.3.0"
 description = "Capacity-aware IPv4 VLSM allocator with reserved subnets."
 requires-python = ">=3.10"
 [tool.setuptools.packages.find]

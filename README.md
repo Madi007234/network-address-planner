@@ -1,88 +1,54 @@
 # Network Address Planner
 
-Capacity-aware IPv4 VLSM allocator with reserved subnets.
+[Инструкция на русском](docs/README.ru.md)
 
-**Python 3.10+ · No runtime dependencies · Offline-first · JSON / CSV / Markdown / HTML**
+Plan IPv4 subnets from a parent block and expected host counts. The planner skips reserved ranges and lists the free space as CIDR blocks, so you can see what will fit later.
 
-## Why use it?
+## Run on your computer
 
-Plan labeled subnet requests largest-first, skip reserved ranges, expose utilization and free capacity, detect overlap, and export gateway and usable host ranges.
-
-## Quick start
+Install Python 3.10 or newer. There are no runtime packages to install. Download the repository as a ZIP and extract it, or clone it:
 
 ```bash
 git clone https://github.com/Madi007234/network-address-planner.git
 cd network-address-planner
-python app.py examples/sample.json
-python app.py examples/sample.json --format html --output report.html
 ```
 
-Open `report.html` in any browser. The report includes summary metrics and a searchable table; it requires no server or JavaScript libraries.
+Run these commands from the folder that contains `app.py`.
 
-## Example input
+### Windows (PowerShell)
 
-```json
-{
-  "network": "10.20.0.0/24",
-  "reserved": [
-    "10.20.0.0/27"
-  ],
-  "segments": [
-    {
-      "name": "Students",
-      "hosts": 60
-    },
-    {
-      "name": "Staff",
-      "hosts": 30
-    },
-    {
-      "name": "Management",
-      "hosts": 12
-    }
-  ]
-}
+```powershell
+py -3 --version
+py -3 app.py examples/sample.json
+py -3 app.py examples/sample.json --format html --output report.html
 ```
 
-## CLI reference
+If `py` is not available, use `python` and check its version first.
 
-| Option | Purpose |
-| --- | --- |
-| `FILE` | JSON input with the structure shown above |
-| `--format json\|csv\|markdown\|html` | Select format (default JSON) |
-| `--output PATH` | Write locally instead of printing |
-| `--strict` | Exit 2 when actionable findings exist; invalid input exits 1 |
-
-## Architecture
-
-```mermaid
-flowchart LR
-    A[JSON input] --> B[Domain validation]
-    B --> C[Analysis engine]
-    C --> D[Structured result]
-    D --> E[JSON / CSV / Markdown / HTML]
-```
-
-`app.py` handles arguments, `network_address_planner/engine.py` owns domain rules, `reporting.py` renders results, and `tests/` exercises correctness and failure cases.
-
-## Example report
-
-[Open the generated demonstration report](examples/demo.html) (download and open locally). All example data is synthetic.
-
-## Development
+### Linux and macOS
 
 ```bash
-python -m unittest discover -s tests -v
+python3 --version
+python3 app.py examples/sample.json
+python3 app.py examples/sample.json --format html --output report.html
 ```
 
-## Assumptions and limitations
+Open `report.html` in a browser. It is a local file, so no server is needed.
 
-Conventional LAN addressing reserves network and broadcast addresses; /31 point-to-point and /32 assignments are not modeled. Largest-first allocation is deterministic, not a global optimization solver.
+## Read the results
 
-## Contributing
+The JSON report includes `free_subnets`, which excludes your reservations and planned allocations. The HTML report shows the largest remaining block and its usable LAN host count. CSV remains a table of assigned segments.
 
-Open an issue describing a reproducible example, expected result, and actual result. Add a test for domain changes; never include credentials or private data.
+Options: `--format json|csv|markdown|html`, `--output PATH` and `--strict`. The default is JSON printed to the terminal. Invalid input exits with code 1. In strict mode, actionable findings exit with code 2.
 
-## Project status
+## Run the tests
 
-Version 0.2.0 is an educational, AI-assisted portfolio prototype. It is not a certified or production-grade product. Test on representative inputs before use.
+Windows: `py -3 -m unittest discover -s tests -v`
+
+Linux and macOS: `python3 -m unittest discover -s tests -v`
+
+GitHub Actions installs the package and runs the tests on Windows, Ubuntu and macOS with Python 3.10 and 3.13.
+
+## Limits
+
+This is a largest-first planner for conventional IPv4 LANs. It does not allocate /31 or /32 segments, apply configurations, or guarantee an optimal layout.
