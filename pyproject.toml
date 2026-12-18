@@ -1,0 +1,7 @@
+[project]
+name = "network-address-planner"
+version = "0.2.0"
+description = "Capacity-aware IPv4 VLSM allocator with reserved subnets."
+requires-python = ">=3.10"
+[tool.setuptools.packages.find]
+include = ["network_address_planner*"]

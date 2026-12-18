@@ -1,0 +1,20 @@
+{
+  "network": "10.20.0.0/24",
+  "reserved": [
+    "10.20.0.0/27"
+  ],
+  "segments": [
+    {
+      "name": "Students",
+      "hosts": 60
+    },
+    {
+      "name": "Staff",
+      "hosts": 30
+    },
+    {
+      "name": "Management",
+      "hosts": 12
+    }
+  ]
+}
